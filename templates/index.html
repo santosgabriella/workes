@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Prestadores</title>
+</head>
+<body>
+        <h1>Prestadores Cadastrados</h1>
+        {% if prestadores %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                        {% for p in prestadores %}
+                            <tr>
+                                <td>{{ p.id }}</td>
+                                <td>{{ p.nome }}</td>
+                                <td>{{ p.telefone}}</td>
+                            </tr>
+                    {% endfor %}
+                    </tbody>
+            </table>
+
+
+        {% else %}
+            <p>Nenhum prestador cadastrado ainda.</p>
+        {% endif %}
+
+</body>
+</html>
